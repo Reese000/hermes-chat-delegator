@@ -112,7 +112,7 @@ public static class PebReader {
 "@
 Add-Type -TypeDefinition $sig -Language CSharp | Out-Null
 $proc = Get-CimInstance Win32_Process -Filter "Name like '%python%'" |
-  Where-Object { $_.CommandLine -like '*__MARKER__*' -and $_.CommandLine -like '*__SERVE__*' }
+  Where-Object { ($_.CommandLine -like '*__MARKER__*' -or $_.CommandLine -like '*hermes.exe*') -and $_.CommandLine -like '*__SERVE__*' }
 # The desktop shell spawns a thin wrapper which re-execs the real backend as
 # its own child.  BOTH match the marker above, and the wrapper inherits the
 # shell's env pin -- which is the stale token this module exists to avoid.

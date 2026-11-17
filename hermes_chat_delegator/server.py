@@ -2145,7 +2145,7 @@ def _find_backend_port_via_ancestry(max_depth: int = 8) -> Optional[int]:
             cmdline = " ".join(proc.cmdline())
         except Exception:
             continue
-        if "hermes_cli.main" not in cmdline:
+        if "hermes_cli.main" not in cmdline and "hermes.exe" not in cmdline:
             continue
         try:
             conns = proc.connections(kind="tcp")
